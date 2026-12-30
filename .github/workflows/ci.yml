@@ -1,0 +1,19 @@
+name: CI
+on: PUSH
+jobs:
+ test-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Create a sample log
+        run: |
+          mkdir -p logs
+          echo "ERROR sample failure" > logs/app.log
+
+      - name: Run the scripts
+        working-directory: scripts
+        run: |
+          ./status.sh
+          ./check.sh ../logs/app.log
+          ./backup.sh
