@@ -15,5 +15,5 @@ jobs:
         working-directory: scripts
         run: |
           ./status.sh
-          ./check.sh ../logs/app.log
+          ./check.sh ../logs/missing.log
           ./backup.sh
